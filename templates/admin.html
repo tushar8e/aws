@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Admin Command Center</title>
+</head>
+<body class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>🛠️ Admin Executive Insights</h2>
+        <a href="/logout" class="btn btn-danger btn-sm">Sign Out</a>
+    </div>
+
+    <div class="row text-center mb-4">
+        <div class="col-md-4"><div class="card bg-primary text-white p-3"><h5>Active Employees</h5><h3>{{ emp_count }}</h3></div></div>
+        <div class="col-md-4"><div class="card bg-success text-white p-3"><h5>Live Courses</h5><h3>{{ course_count }}</h3></div></div>
+        <div class="col-md-4"><div class="card bg-warning text-dark p-3"><h5>Average Quiz Metric</h5><h3>{{ avg_score }}%</h3></div></div>
+    </div>
+
+    <div class="card p-4">
+        <h4>➕ Provision New User Account</h4>
+        <form action="/admin/add_user" method="POST" class="row g-3">
+            <div class="col-md-3"><input type="text" name="username" class="form-control" placeholder="Username" required></div>
+            <div class="col-md-3"><input type="password" name="password" class="form-control" placeholder="Password" required></div>
+            <div class="col-md-3">
+                <select name="role" class="form-select">
+                    <option>Employee</option>
+                    <option>Trainer</option>
+                </select>
+            </div>
+            <div class="col-md-3"><input type="text" name="department" class="form-control" placeholder="Department" required></div>
+            <div class="col-12"><button type="submit" class="btn btn-dark w-100">Deploy Account</button></div>
+        </form>
+    </div>
+</body>
+</html>
